@@ -82,7 +82,15 @@ class Tree {
         }
         return root;
     }
-    // todo: Write a find(value) function that returns the node with the given value.
+    find(value, root = this.root) {
+        if (root === null) return null;
+        if (root.data === value) return root;
+        if (root.data > value) {
+            return this.find(value, root.left);
+        } else {
+            return this.find(value, root.right);
+        }
+    }
 
     //todo: Write a levelOrderForEach(callback) function that accepts a callback function as its parameter.
 
