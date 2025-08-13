@@ -82,8 +82,22 @@ class Tree {
         }
         return root;
     }
+    // todo: Write a find(value) function that returns the node with the given value.
+
+    //todo: Write a levelOrderForEach(callback) function that accepts a callback function as its parameter.
+
+    //todo: Write inOrderForEach(callback), preOrderForEach(callback), and postOrderForEach(callback) functions that also accept a callback as a parameter.
+
+    //todo: Write a height(value) function that returns the height of the node containing the given value.
+
+    //todo: Write a depth(value) function that returns the depth of the node containing the given value.
+
+    //todo: Write an isBalanced function that checks if the tree is balanced.
+
+    //todo: Write a rebalance function that rebalances an unbalanced tree.
 }
-// Note that it is not a generic inorder successor
+
+// Note that it is not a generic in-order successor
 // function. It mainly works when the right child
 // is not empty, which is  the case we need in BST
 // delete.
