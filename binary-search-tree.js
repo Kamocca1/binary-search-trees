@@ -55,7 +55,6 @@ class Tree {
         } else if (root.data < value) {
             this.insert(value, root.right);
         }
-        return root;
     }
     deleteItem(value) {}
 }
