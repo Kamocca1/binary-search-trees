@@ -45,16 +45,18 @@ class Tree {
     }
     insert(value, root = this.root) {
         if (root === null) {
-            root = new Node(value);
-            return root;
-        } else if (root.data === value) {
+            return new Node(value);
+        }
+        if (root.data === value) {
             console.error("Value already exists in tree");
             return root;
-        } else if (root.data > value) {
-            this.insert(value, root.left);
-        } else if (root.data < value) {
-            this.insert(value, root.right);
         }
+        if (root.data > value) {
+            root.left = this.insert(value, root.left);
+        } else if (root.data < value) {
+            root.right = this.insert(value, root.right);
+        }
+        return root;
     }
     deleteItem(value) {}
 }
