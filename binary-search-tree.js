@@ -8,8 +8,8 @@ class Node {
 
 class Tree {
     constructor(array) {
-        this.array = [...array];
-        this.root = root;
+        this.array = array;
+        this.root = buildTree(array);
     }
     // buildTree(array, start, end) {
     //     if (start > end) return;
@@ -20,9 +20,9 @@ class Tree {
     //     return root;
     // }
     buildTree(array) {
-        if (array.length === 0) return;
         let start = 0;
         let end = array.length - 1;
+        if (start > end) return null;
         let mid = start + Math.floor((end - start) / 2);
         let root = new Node(array[mid]);
         let leftSubArray = array.slice(start, mid);
@@ -51,6 +51,25 @@ class Tree {
             );
         }
     }
-    insert(value) {}
+    insert(value) {
+        let root = this.buildTree(this.array);
+        if (root === null) return new Node(value);
+        if (root.data === value) return root;
+
+        // if (root.data > value) {
+        //     root.left = insert(root.left, value);
+        // } else if (root.data < value) {
+        //     root.right = insert(root.right, value);
+        // }
+
+        if (root.data > value) {
+            // go to left child node and try insert again
+            root.left;
+        } else if (root.data < value) {
+            // go to right child node and try insert again
+        }
+
+        return root;
+    }
     deleteItem(value) {}
 }
