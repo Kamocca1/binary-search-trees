@@ -11,14 +11,6 @@ class Tree {
         this.array = array;
         this.root = buildTree(array);
     }
-    // buildTree(array, start, end) {
-    //     if (start > end) return;
-    //     let mid = start + Math.floor((end - start) / 2);
-    //     let root = new Node(array[mid]);
-    //     root.left = this.buildTree(array, start, mid - 1);
-    //     root.right = this.buildTree(array, mid + 1, end);
-    //     return root;
-    // }
     buildTree(array) {
         let start = 0;
         let end = array.length - 1;
@@ -51,24 +43,18 @@ class Tree {
             );
         }
     }
-    insert(value) {
-        let root = this.buildTree(this.array);
-        if (root === null) return new Node(value);
-        if (root.data === value) return root;
-
-        // if (root.data > value) {
-        //     root.left = insert(root.left, value);
-        // } else if (root.data < value) {
-        //     root.right = insert(root.right, value);
-        // }
-
-        if (root.data > value) {
-            // go to left child node and try insert again
-            root.left;
+    insert(value, root = this.root) {
+        if (root === null) {
+            root = new Node(value);
+            return root;
+        } else if (root.data === value) {
+            console.error("Value already exists in tree");
+            return root;
+        } else if (root.data > value) {
+            this.insert(value, root.left);
         } else if (root.data < value) {
-            // go to right child node and try insert again
+            this.insert(value, root.right);
         }
-
         return root;
     }
     deleteItem(value) {}
