@@ -6,10 +6,10 @@ class Node {
     }
 }
 
-class Tree {
+export default class Tree {
     constructor(array) {
         this.array = array;
-        this.root = buildTree(array);
+        this.root = this.buildTree(array);
     }
     buildTree(array) {
         let start = 0;
@@ -91,18 +91,127 @@ class Tree {
             return this.find(value, root.right);
         }
     }
-
-    //todo: Write a levelOrderForEach(callback) function that accepts a callback function as its parameter.
-
-    //todo: Write inOrderForEach(callback), preOrderForEach(callback), and postOrderForEach(callback) functions that also accept a callback as a parameter.
-
-    //todo: Write a height(value) function that returns the height of the node containing the given value.
-
-    //todo: Write a depth(value) function that returns the depth of the node containing the given value.
-
-    //todo: Write an isBalanced function that checks if the tree is balanced.
-
-    //todo: Write a rebalance function that rebalances an unbalanced tree.
+    levelOrderForEach(callback) {
+        if (typeof callback !== "function") {
+            throw new Error("A callback function is required");
+        }
+        if (this.root === null) {
+            console.error("No root present");
+            return;
+        }
+        const queue = [];
+        const traverse = (queue) => {
+            if (queue.length === 0) return;
+            const node = queue.shift();
+            if (node) {
+                callback(node);
+                if (node.left) queue.push(node.left);
+                if (node.right) queue.push(node.right);
+            }
+            traverse(queue);
+        };
+        queue.push(this.root);
+        traverse(queue);
+    }
+    inOrderForEach(callback) {
+        if (typeof callback !== "function") {
+            throw new Error("A callback function is required");
+        }
+        if (this.root === null) {
+            console.error("No root present");
+            return;
+        }
+        const traverse = (node) => {
+            if (node === null) return;
+            traverse(node.left);
+            callback(node);
+            traverse(node.right);
+        };
+        traverse(this.root);
+    }
+    preOrderForEach(callback) {
+        if (typeof callback !== "function") {
+            throw new Error("A callback function is required");
+        }
+        if (this.root === null) {
+            console.error("No root present");
+            return;
+        }
+        const traverse = (node) => {
+            if (node === null) return;
+            callback(node);
+            traverse(node.left);
+            traverse(node.right);
+        };
+        traverse(this.root);
+    }
+    postOrderForEach(callback) {
+        if (typeof callback !== "function") {
+            throw new Error("A callback function is required");
+        }
+        if (this.root === null) {
+            console.error("No root present");
+            return;
+        }
+        const traverse = (node) => {
+            if (node === null) return;
+            traverse(node.left);
+            traverse(node.right);
+            callback(node);
+        };
+        traverse(this.root);
+    }
+    height(value) {
+        const node = this.find(value);
+        if (node === null) return null;
+        function nodeHeight(n) {
+            if (n === null) return -1;
+            const leftHeight = nodeHeight(n.left);
+            const rightHeight = nodeHeight(n.right);
+            return 1 + Math.max(leftHeight, rightHeight);
+        }
+        return nodeHeight(node);
+    }
+    depth(value) {
+        let current = this.root;
+        let depth = 0;
+        while (current !== null) {
+            if (current.data === value) {
+                return depth;
+            } else if (value < current.data) {
+                current = current.left;
+            } else {
+                current = current.right;
+            }
+            depth++;
+        }
+        return null;
+    }
+    isBalanced(root = this.root) {
+        const check = (node) => {
+            if (node === null) return { balanced: true, height: -1 };
+            const left = check(node.left);
+            if (!left.balanced) return { balanced: false };
+            const right = check(node.right);
+            if (!right.balanced) return { balanced: false };
+            const balanced = Math.abs(left.height - right.height) <= 1;
+            const height = 1 + Math.max(left.height, right.height);
+            return { balanced, height };
+        };
+        return check(root).balanced;
+    }
+    rebalance() {
+        // Helper to do in-order traversal and collect nodes' data
+        const inOrder = (node, arr = []) => {
+            if (node === null) return arr;
+            inOrder(node.left, arr);
+            arr.push(node.data);
+            inOrder(node.right, arr);
+            return arr;
+        };
+        const sortedValues = inOrder(this.root);
+        this.root = this.buildTree(sortedValues, 0, sortedValues.length - 1);
+    }
 }
 
 // Note that it is not a generic in-order successor
